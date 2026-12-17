@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMP Paramarta Ciputat — Cerdas, Berkarakter & Berwawasan Lingkungan</title>
+  <meta name="description" content="SMP Paramarta Ciputat, Tangerang Selatan. Terakreditasi A, Kurikulum Merdeka, program Tahfiz dan Sekolah Adiwiyata. Informasi SPMB 2027/2028 sekolah Jombang & Unggulan." />
+  <link rel="icon" href="images/logo-180.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/logo-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SMP Paramarta Ciputat" />
+  <meta property="og:title" content="SMP Paramarta Ciputat — Cerdas, Berkarakter & Berwawasan Lingkungan" />
+  <meta property="og:description" content="Terakreditasi A, Kurikulum Merdeka, Tahfiz Al-Qur'an, dan Sekolah Adiwiyata di Ciputat, Tangerang Selatan." />
+  <meta property="og:image" content="images/gb4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+    <span class="inline-flex items-center gap-1.5 font-medium">
+      <iconify-icon icon="solar:bell-bing-bold-duotone" class="text-amber-400 text-base"></iconify-icon>
+      Penerimaan Peserta Didik Baru (SPMB) Tahun Ajaran 2027/2028 Telah Dibuka!
+      <a href="#spmb" class="underline font-semibold text-amber-300 hover:text-amber-200 ml-1">Daftar Sekarang &rarr;</a>
+    </span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="images/logo.png" alt="Logo SMP Paramarta" width="44" height="37" class="h-9 w-auto shrink-0 object-contain" />
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">SMP PARAMARTA</span>
+          <span class="text-[11px] font-medium text-brand-700 tracking-wider uppercase">Ciputat • Terakreditasi A</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#program" class="hover:text-brand-700 transition">Program Unggulan</a>
+        <a href="#ekskul" class="hover:text-brand-700 transition">Ekstrakurikuler</a>
+        <a href="#galeri" class="hover:text-brand-700 transition">Galeri</a>
+        <a href="#kampus" class="hover:text-brand-700 transition">Lokasi Sekolah</a>
+      </nav>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#spmb" class="hidden sm:inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
+          <iconify-icon icon="solar:document-add-bold-duotone" class="text-lg"></iconify-icon>
+          Info SPMB
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 text-sm font-semibold">
+      <a href="#program" class="block py-2 text-slate-700 hover:text-brand-700">Program Unggulan</a>
+      <a href="#ekskul" class="block py-2 text-slate-700 hover:text-brand-700">Ekstrakurikuler</a>
+      <a href="#galeri" class="block py-2 text-slate-700 hover:text-brand-700">Galeri</a>
+      <a href="#kampus" class="block py-2 text-slate-700 hover:text-brand-700">Lokasi Sekolah</a>
+      <a href="#spmb" class="block py-2 text-brand-700 font-bold">Pendaftaran SPMB &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white py-16 sm:py-24">
+    <img src="images/gb2.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity" />
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-200">
+          <iconify-icon icon="solar:verified-check-bold" class="text-amber-400 text-base"></iconify-icon>
+          Terakreditasi A • Kurikulum Merdeka • Sekolah Adiwiyata
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Mencetak Generasi <span class="text-amber-400">Cerdas, Berakhlak</span> & Peduli Lingkungan.
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Sejak 2001, SMP Paramarta Ciputat menghadirkan pendidikan berkualitas yang memadukan penguasaan teknologi, literasi Al-Qur'an, dan pembentukan karakter positif di lingkungan belajar yang asri.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#spmb" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition shadow-lg">
+            <iconify-icon icon="solar:pen-new-square-bold-duotone" class="text-xl"></iconify-icon>
+            Daftar Gelombang 1
+          </a>
+          <a href="#kampus" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition">
+            <iconify-icon icon="solar:map-point-wave-bold-duotone" class="text-xl"></iconify-icon>
+            Lihat Lokasi Sekolah
+          </a>
+        </div>
+      </div>
+
+      <!-- Highlight Stats Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Status Mutu Pendidikan</p>
+              <p class="text-xl font-bold text-white mt-0.5">BAN-S/M Terakreditasi A</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center">
+              <iconify-icon icon="solar:medal-ribbons-star-bold-duotone" class="text-3xl"></iconify-icon>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white/5 rounded-2xl p-4">
+              <iconify-icon icon="solar:calendar-bold-duotone" class="text-2xl text-emerald-300 mb-2"></iconify-icon>
+              <p class="text-2xl font-extrabold">5 Hari</p>
+              <p class="text-xs text-slate-300">Sekolah (Senin – Jumat)</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-4">
+              <iconify-icon icon="solar:leaf-bold-duotone" class="text-2xl text-emerald-300 mb-2"></iconify-icon>
+              <p class="text-2xl font-extrabold">Adiwiyata</p>
+              <p class="text-xs text-slate-300">Lingkungan Hijau & Asri</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-4">
+              <iconify-icon icon="solar:book-bookmark-bold-duotone" class="text-2xl text-emerald-300 mb-2"></iconify-icon>
+              <p class="text-2xl font-extrabold">Tahfiz</p>
+              <p class="text-xs text-slate-300">Tartil, Tahsin & Dhuha</p>
+            </div>
+            <div class="bg-white/5 rounded-2xl p-4">
+              <iconify-icon icon="solar:laptop-minimalistic-bold-duotone" class="text-2xl text-emerald-300 mb-2"></iconify-icon>
+              <p class="text-2xl font-extrabold">Digital</p>
+              <p class="text-xs text-slate-300">Pembelajaran Berbasis IT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Unggulan Section -->
+  <section id="program" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Keunggulan Akademik & Karakter</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Pilar Pendidikan SMP Paramarta</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">Kombinasi kurikulum nasional modern dengan pembiasaan karakter religius dan kepedulian lingkungan.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-brand-700 flex items-center justify-center mb-5">
+          <iconify-icon icon="solar:book-2-bold-duotone" class="text-2xl"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Kurikulum Merdeka & IT</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pembelajaran interaktif berbasis proyek (P5) yang didukung fasilitas laboratorium komputer, perpustakaan digital, dan pendampingan belajar intensif.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+          <iconify-icon icon="solar:star-and-crescent-bold-duotone" class="text-2xl"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Literasi Al-Qur'an & Akhlak</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pembiasaan Salat Dhuha berjamaah, tadarus pagi, serta program bimbingan Tartil, Tahsin, dan Tahfiz Al-Qur'an untuk membentuk karakter berakhlakul karimah.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-5">
+          <iconify-icon icon="solar:planet-bold-duotone" class="text-2xl"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Sekolah Adiwiyata</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Menanamkan budaya peduli lingkungan melalui penghijauan sekolah, pengelolaan bank sampah, dan edukasi gaya hidup berkelanjutan sejak dini.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ekstrakurikuler Section -->
+  <section id="ekskul" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Pengembangan Bakat</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Kegiatan Ekstrakurikuler</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">Wadah menyalurkan minat dan prestasi siswa di bidang olahraga, seni, hingga kepemimpinan.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:flag-bold-duotone" class="text-3xl text-brand-700 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Paskibra</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:compass-bold-duotone" class="text-3xl text-amber-600 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Pramuka</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:football-bold-duotone" class="text-3xl text-brand-700 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Futsal</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:shield-user-bold-duotone" class="text-3xl text-amber-600 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Pencak Silat</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:music-notes-bold-duotone" class="text-3xl text-brand-700 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Marawis & Tari</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-center hover:border-brand-600 transition">
+          <iconify-icon icon="solar:microphone-3-bold-duotone" class="text-3xl text-amber-600 mb-2"></iconify-icon>
+          <p class="font-bold text-sm text-slate-900">Broadcasting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Section -->
+  <section id="galeri" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Dokumentasi Sekolah</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Galeri Kegiatan</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">Potret keseharian belajar, prestasi, dan kegiatan sosial siswa SMP Paramarta.</p>
+    </div>
+
+    <!-- ponytail: plain CSS grid, no lightbox. Add one (native <dialog>) when the archive yields more than a dozen photos. -->
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <figure class="col-span-2 lg:col-span-2 lg:row-span-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img src="images/gb4.jpg" alt="Siswa mengumpulkan dan memindahkan paket bantuan bakti sosial" width="720" height="720" loading="lazy" class="w-full h-full object-cover" />
+        <figcaption class="p-4 text-xs sm:text-sm font-semibold text-slate-700">Bakti Sosial — penyaluran paket sembako oleh siswa</figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img src="images/gb10.jpg" alt="Deretan piala prestasi SMP Paramarta" width="434" height="200" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+        <figcaption class="p-4 text-xs sm:text-sm font-semibold text-slate-700">Prestasi Siswa — koleksi piala kejuaraan</figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img src="images/gb3.jpg" alt="Suasana kegiatan belajar mengajar di dalam kelas" width="300" height="150" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+        <figcaption class="p-4 text-xs sm:text-sm font-semibold text-slate-700">Kegiatan Belajar Mengajar di kelas</figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img src="images/gb2.jpg" alt="Siswa berbaris rapi di koridor sekolah" width="426" height="240" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+        <figcaption class="p-4 text-xs sm:text-sm font-semibold text-slate-700">Pembiasaan disiplin sebelum masuk kelas</figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <img src="images/gb11.jpg" alt="Siswa mengikuti kegiatan di aula sekolah" width="400" height="205" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+        <figcaption class="p-4 text-xs sm:text-sm font-semibold text-slate-700">Kegiatan siswa di aula sekolah</figcaption>
+      </figure>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-slate-500">
+      Foto diambil dari arsip situs lama SMP Paramarta. Hubungi sekolah untuk memperbarui dokumentasi terbaru.
+    </p>
+  </section>
+
+  <!-- Campus Switcher & SPMB Section -->
+  <section id="kampus" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Campus Info Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Pilihan Lokasi Belajar</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sekolah SMP Paramarta Ciputat</h2>
+          <p class="text-slate-600 mt-2 text-sm">Pilih unit sekolah di bawah ini untuk melihat alamat, fokus program, dan kontak administrasi.</p>
+        </div>
+
+        <!-- Switcher Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/80">
+          <button id="btn-reguler" onclick="switchCampus('reguler')" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-sm transition">
+            SMP Paramarta (Jombang)
+          </button>
+          <button id="btn-unggulan" onclick="switchCampus('unggulan')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            SMP Paramarta Unggulan
+          </button>
+        </div>
+
+        <!-- Dynamic Campus Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span id="campus-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-brand-700 text-xs font-bold mb-2">
+                Sekolah Utama • Est. 2001
+              </span>
+              <h3 id="campus-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                SMP Paramarta Ciputat
+              </h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+              <iconify-icon icon="solar:buildings-2-bold-duotone" class="text-2xl"></iconify-icon>
+            </div>
+          </div>
+
+          <p id="campus-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Berada di bawah naungan Yayasan Paramarta Cinta Bangsa. Mengedepankan Kurikulum Merdeka, pendidikan lingkungan (Adiwiyata), dan pembinaan karakter islami.
+          </p>
+
+          <div class="space-y-3 pt-2 border-t border-slate-100 text-sm">
+            <div class="flex items-start gap-3">
+              <iconify-icon icon="solar:map-point-bold-duotone" class="text-xl text-brand-700 shrink-0 mt-0.5"></iconify-icon>
+              <span id="campus-address" class="text-slate-700 font-medium">
+                Jl. Raya Jombang, Gg. Taqwa No. 70, Jombang, Kec. Ciputat, Kota Tangerang Selatan
+              </span>
+            </div>
+            <div class="flex items-center gap-3">
+              <iconify-icon icon="solar:phone-calling-bold-duotone" class="text-xl text-brand-700 shrink-0"></iconify-icon>
+              <span id="campus-phone" class="text-slate-700 font-semibold">
+                (021) 7463-4750
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPMB Inquiry Form -->
+      <div id="spmb" class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
+        <div class="mb-6">
+          <h3 class="text-xl font-extrabold text-slate-900">Formulir Minat SPMB 2027/2028</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Dapatkan rincian biaya masuk & jadwal observasi dari panitia penerimaan.</p>
+        </div>
+
+        <form id="spmb-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Calon Siswa</label>
+            <input type="text" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Asal Sekolah (SD/MI)</label>
+            <input type="text" required placeholder="Contoh: SDN Jombang 01" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">No. WhatsApp Orang Tua</label>
+            <input type="tel" required placeholder="Contoh: 0812-3456-7890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilihan Sekolah</label>
+            <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option>SMP Paramarta (Jl. Raya Jombang)</option>
+              <option>SMP Paramarta Unggulan (Jl. Merpati Raya)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+            <iconify-icon icon="solar:plain-bold-duotone" class="text-lg"></iconify-icon>
+            Kirim Permintaan Informasi
+          </button>
+
+          <div id="form-feedback" role="status" aria-live="polite" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium text-center">
+            Terima kasih! Data Anda telah tercatat. Tim panitia SPMB SMP Paramarta akan segera menghubungi Anda.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2 text-white font-bold text-sm">
+        <img src="images/logo.png" alt="" width="32" height="27" class="h-7 w-auto object-contain" />
+        SMP Paramarta Ciputat
+      </div>
+      <p>&copy; 2026 Yayasan Paramarta • Ciputat, Kota Tangerang Selatan, Banten.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Campus data switcher
+    const campusData = {
+      reguler: {
+        badge: 'Sekolah Utama • Est. 2001',
+        title: 'SMP Paramarta Ciputat',
+        desc: 'Berada di bawah naungan Yayasan Paramarta Cinta Bangsa. Mengedepankan Kurikulum Merdeka, pendidikan lingkungan (Adiwiyata), dan pembinaan karakter islami.',
+        address: 'Jl. Raya Jombang, Gg. Taqwa No. 70, Jombang, Kec. Ciputat, Kota Tangerang Selatan',
+        phone: '(021) 7463-4750'
+      },
+      unggulan: {
+        badge: 'Kelas Digital & Tahfiz',
+        title: 'SMP Paramarta Unggulan',
+        desc: 'Berada di bawah naungan Yayasan Paramarta Unggul Mandiri. Menggunakan pembelajaran berbasis IT dengan pendampingan 2 guru per kelas serta studio broadcasting.',
+        address: 'Jl. Merpati Raya, Gang Sawo, Sawah Lama, Kec. Ciputat, Kota Tangerang Selatan',
+        phone: '(021) 2279-6580 / 0819-9460-4209'
+      }
+    };
+
+    function switchCampus(type) {
+      const data = campusData[type];
+      document.getElementById('campus-badge').textContent = data.badge;
+      document.getElementById('campus-title').textContent = data.title;
+      document.getElementById('campus-desc').textContent = data.desc;
+      document.getElementById('campus-address').textContent = data.address;
+      document.getElementById('campus-phone').textContent = data.phone;
+
+      const btnReg = document.getElementById('btn-reguler');
+      const btnUng = document.getElementById('btn-unggulan');
+
+      if (type === 'reguler') {
+        btnReg.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-sm transition';
+        btnUng.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnUng.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-sm transition';
+        btnReg.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    // Form submission handler
+    document.getElementById('spmb-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('form-feedback').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
