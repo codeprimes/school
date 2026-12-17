@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pondok Pesantren Madinatunnajah — Ciputat, Tangerang Selatan</title>
+    <meta name="description" content="Pondok Pesantren Madinatunnajah Ciputat, Tangerang Selatan. Didirikan 1996. Membentuk generasi beradab, cendekia, dan mandiri.">
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Sans), Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify Web Component via CDN -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Newsreader"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        linen: '#F7F5F0',
+                        paper: '#FFFFFF',
+                        ink: '#141615',
+                        stone: '#5A5D5A',
+                        rule: '#DFDDD5',
+                        forest: '#1F3A2E',
+                        terracotta: '#8C5A3C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #141615;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Editorial Tab Fade */
+        .fade-panel {
+            animation: editorialFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes editorialFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Subtle Underlined Link */
+        .editorial-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .editorial-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform-origin: right;
+            transition: transform 0.25s ease;
+        }
+        .editorial-link:hover::after {
+            transform: scaleX(0.85);
+            opacity: 0.7;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CFCCC2;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A9A69C;
+        }
+    </style>
+</head>
+<body class="font-sans text-ink selection:bg-forest selection:text-linen">
+
+    <!-- 1. Minimal Top Utility Bar -->
+    <div class="border-b border-rule bg-linen text-xs text-stone">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="font-arabic text-base text-forest leading-none tracking-wide">المعهد الإسلامي مدينة النجاح</span>
+                <span class="hidden sm:inline-block w-px h-3 bg-rule"></span>
+                <span class="hidden sm:inline">Ciputat, Tangerang Selatan</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openPSBModal()" class="text-forest font-medium hover:text-terracotta transition flex items-center gap-1.5">
+                    <span>PSB 2027/2028</span>
+                    <iconify-icon icon="lucide:arrow-up-right" class="text-xs"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Masthead Navbar -->
+    <header id="masthead" class="sticky top-0 z-40 bg-linen/95 backdrop-blur-sm border-b border-rule transition-colors">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Typographic Logo Mark -->
+            <a href="#beranda" class="flex items-center gap-3.5 group">
+                <div class="w-9 h-9 border border-ink bg-forest text-linen flex items-center justify-center font-serif text-lg font-medium tracking-tight">
+                    M
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">Madinatunnajah</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone mt-1">Pondok Pesantren</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm">
+                <a href="#profil" class="text-stone hover:text-ink transition">Profil</a>
+                <a href="#pendidikan" class="text-stone hover:text-ink transition">Pendidikan</a>
+                <a href="#kehidupan" class="text-stone hover:text-ink transition">Kehidupan Santri</a>
+                <a href="#jurnal" class="text-stone hover:text-ink transition">Jurnal &amp; Berita</a>
+                <a href="#kontak" class="text-stone hover:text-ink transition">Kontak</a>
+            </nav>
+
+            <!-- Action & Mobile Trigger -->
+            <div class="flex items-center gap-4">
+                <button onclick="openPSBModal()" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-ink text-linen text-xs font-medium uppercase tracking-[0.14em] px-5 py-3 rounded-none transition">
+                    <span>Pendaftaran PSB</span>
+                </button>
+                <button id="mobile-menu-toggle" aria-label="Menu Navigasi" class="lg:hidden p-2 border border-rule text-ink hover:bg-paper transition">
+                    <iconify-icon id="mobile-menu-icon" icon="lucide:menu" class="text-xl block"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-paper border-b border-rule">
+            <nav class="px-5 py-6 flex flex-col divide-y divide-rule text-base font-serif">
+                <a href="#profil" class="mobile-nav-link py-3 text-ink hover:text-terracotta transition">Profil &amp; Sejarah</a>
+                <a href="#pendidikan" class="mobile-nav-link py-3 text-ink hover:text-terracotta transition">Jenjang Pendidikan</a>
+                <a href="#kehidupan" class="mobile-nav-link py-3 text-ink hover:text-terracotta transition">Kehidupan Santri</a>
+                <a href="#jurnal" class="mobile-nav-link py-3 text-ink hover:text-terracotta transition">Jurnal &amp; Berita</a>
+                <a href="#kontak" class="mobile-nav-link py-3 text-ink hover:text-terracotta transition">Kontak</a>
+                <div class="pt-5">
+                    <button onclick="toggleMobileMenu(); openPSBModal();" class="w-full bg-forest text-linen font-sans text-xs uppercase tracking-[0.15em] py-3.5 rounded-none">
+                        Pendaftaran PSB 2027/2028
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Asymmetrical Editorial Hero -->
+    <section id="beranda" class="border-b border-rule bg-linen">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-0 lg:gap-12 items-stretch">
+                <!-- Left Column: Typography & CTA -->
+                <div class="lg:col-span-7 py-14 sm:py-20 lg:py-24 flex flex-col justify-between lg:pr-8 lg:border-r lg:border-rule">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-medium mb-6 flex items-center gap-3">
+                            <span class="w-8 h-px bg-terracotta"></span>
+                            <span>Didirikan 1996 &bull; Tangerang Selatan</span>
+                        </p>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[4.25rem] font-normal text-ink leading-[1.06] tracking-[-0.02em] mb-7">
+                            Membentuk Generasi Beradab, Cendekia, dan Mandiri.
+                        </h1>
+                        <p class="text-base sm:text-lg text-stone leading-relaxed max-w-xl font-light mb-10">
+                            Pondok Pesantren Madinatunnajah mengintegrasikan kedalaman tradisi keilmuan Islam, disiplin pengasuhan asrama 24 jam, serta penguasaan bahasa Arab dan Inggris dalam lingkungan akademik yang tenang dan berwibawa.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-6 sm:gap-8">
+                            <button onclick="openPSBModal()" class="inline-flex items-center gap-2.5 bg-forest hover:bg-ink text-linen text-xs font-medium uppercase tracking-[0.15em] px-7 py-4 rounded-none transition">
+                                <span>Panduan Pendaftaran</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </button>
+                            <a href="#pendidikan" class="editorial-link text-sm font-medium text-ink hover:text-terracotta transition py-1">
+                                <span>Jelajahi Kurikulum</span>
+                                <iconify-icon icon="lucide:arrow-down-right" class="text-base"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-14 pt-6 border-t border-rule flex flex-wrap items-center justify-between gap-4 text-xs text-stone">
+                        <span>Jl. Sumatra No. 20, Jombang, Ciputat</span>
+                        <span class="font-arabic text-base text-forest">المعهد الإسلامي للتربية الحديثة</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Tall Architectural Photography -->
+                <div class="lg:col-span-5 py-8 lg:py-16 flex flex-col justify-center">
+                    <figure class="w-full">
+                        <div class="relative overflow-hidden bg-paper border border-rule p-2">
+                            <img
+                                src="images/hero.jpg"
+                                alt="Lingkungan Pondok Pesantren Madinatunnajah"
+                                class="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover grayscale-[15%] contrast-[1.03]"
+                                onerror="this.src='images/hero.jpg'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-[11px] text-stone tracking-wide">
+                            <span>Fig. 01 — Lingkungan Ibadah &amp; Kompleks Pendidikan</span>
+                            <span>Ciputat, Banten</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Key Figures Strip (Hairline Grid) -->
+    <section class="border-b border-rule bg-paper">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+                <div class="py-8 sm:py-10 pr-4 lg:px-8 lg:first:pl-0">
+                    <p class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">30<span class="text-terracotta">+</span></p>
+                    <p class="text-xs uppercase tracking-[0.14em] text-stone mt-2">Tahun Mengabdi</p>
+                </div>
+                <div class="py-8 sm:py-10 pl-4 lg:px-8 border-l lg:border-l-0 border-rule">
+                    <p class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">2.500<span class="text-terracotta">+</span></p>
+                    <p class="text-xs uppercase tracking-[0.14em] text-stone mt-2">Alumni Tersebar</p>
+                </div>
+                <div class="py-8 sm:py-10 pr-4 lg:px-8">
+                    <p class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">02</p>
+                    <p class="text-xs uppercase tracking-[0.14em] text-stone mt-2">Bahasa Aktif &bull; Arab &amp; Inggris</p>
+                </div>
+                <div class="py-8 sm:py-10 pl-4 lg:px-8 border-l lg:border-l-0 border-rule">
+                    <p class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">03</p>
+                    <p class="text-xs uppercase tracking-[0.14em] text-stone mt-2">Jenjang Pendidikan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Institutional Profile (Tab Ledger) -->
+    <section id="profil" class="py-20 lg:py-28 border-b border-rule bg-linen">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-rule mb-12">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-stone mb-3">Bagian I &mdash; Identitas Lembaga</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-ink tracking-tight">
+                        Profil &amp; Landasan Filosofis
+                    </h2>
+                </div>
+
+                <!-- Minimal Underline Tabs -->
+                <div class="flex items-center gap-6 sm:gap-8 overflow-x-auto" role="tablist">
+                    <button onclick="switchProfileTab('sejarah')" id="tab-sejarah" role="tab" aria-selected="true" class="profile-tab whitespace-nowrap pb-2 text-sm font-medium text-ink border-b-2 border-forest transition">
+                        Sejarah &amp; Dedikasi
+                    </button>
+                    <button onclick="switchProfileTab('panca')" id="tab-panca" role="tab" aria-selected="false" class="profile-tab whitespace-nowrap pb-2 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition">
+                        Panca Jiwa
+                    </button>
+                    <button onclick="switchProfileTab('motto')" id="tab-motto" role="tab" aria-selected="false" class="profile-tab whitespace-nowrap pb-2 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition">
+                        Motto &amp; Visi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content: Sejarah & Dedikasi -->
+            <div id="panel-sejarah" class="fade-panel grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-7">
+                    <p class="font-serif text-2xl sm:text-3xl leading-[1.35] text-ink mb-6 font-light">
+                        &ldquo;Didirikan pada tahun 1996 di kawasan Ciputat, Madinatunnajah hadir sebagai ikhtiar menjaga tradisi keilmuan pesantren di tengah arus modernitas perkotaan.&rdquo;
+                    </p>
+                    <div class="space-y-4 text-sm sm:text-base text-stone leading-relaxed max-w-2xl">
+                        <p>
+                            Berawal dari semangat dakwah dan kepedulian terhadap pembinaan akhlak generasi muda, Pondok Pesantren Madinatunnajah berkembang menjadi lembaga pendidikan Islam modern yang memadukan kurikulum Tarbiyatul Mu&rsquo;allimin wal Mu&rsquo;allimat Al-Islamiyah (TMI) dengan pendidikan nasional.
+                        </p>
+                        <p>
+                            Hingga kini, ribuan alumni telah melanjutkan studi di perguruan tinggi ternama di dalam negeri maupun luar negeri, termasuk Universitas Al-Azhar Kairo, serta berkiprah di berbagai bidang masyarakat sebagai pendidik, cendekiawan, dan pemimpin umat.
+                        </p>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 lg:border-l lg:border-rule lg:pl-12">
+                    <h3 class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium mb-6">Tonggak Perjalanan</h3>
+                    <ol class="divide-y divide-rule text-sm">
+                        <li class="py-4 flex gap-5">
+                            <span class="font-serif text-lg text-forest shrink-0 w-12">1996</span>
+                            <div>
+                                <p class="font-medium text-ink">Pendirian Pondok</p>
+                                <p class="text-stone mt-0.5">Perintisan kampus pertama di Jombang, Ciputat, Tangerang Selatan.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex gap-5">
+                            <span class="font-serif text-lg text-forest shrink-0 w-12">2004</span>
+                            <div>
+                                <p class="font-medium text-ink">Integrasi Kurikulum TMI</p>
+                                <p class="text-stone mt-0.5">Penyelarasan pendidikan formal SMP/MTs, SMA/MA, dan disiplin asrama.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex gap-5">
+                            <span class="font-serif text-lg text-forest shrink-0 w-12">2018</span>
+                            <div>
+                                <p class="font-medium text-ink">Penguatan Takhassus Tahfidz</p>
+                                <p class="text-stone mt-0.5">Pembukaan program khusus penghafalan Al-Qur&rsquo;an bersanad.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab Content: Panca Jiwa -->
+            <div id="panel-panca" class="hidden fade-panel grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-5">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-4">
+                        Lima jiwa dasar yang menjiwai seluruh kehidupan di dalam asrama dan ruang belajar.
+                    </h3>
+                    <p class="text-sm sm:text-base text-stone leading-relaxed">
+                        Panca Jiwa bukan sekadar semboyan tertulis, melainkan kebiasaan hidup yang ditanamkan sejak santri pertama kali menapaki lingkungan pesantren.
+                    </p>
+                </div>
+                <div class="lg:col-span-7 lg:border-l lg:border-rule lg:pl-12">
+                    <ol class="divide-y divide-rule">
+                        <li class="py-4 flex items-baseline gap-6">
+                            <span class="text-xs font-medium text-terracotta w-6">01</span>
+                            <div>
+                                <p class="font-serif text-xl text-ink">Keikhlasan</p>
+                                <p class="text-sm text-stone mt-1">Melakukan setiap amanah pendidikan semata-mata karena ibadah kepada Allah SWT.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex items-baseline gap-6">
+                            <span class="text-xs font-medium text-terracotta w-6">02</span>
+                            <div>
+                                <p class="font-serif text-xl text-ink">Kesederhanaan</p>
+                                <p class="text-sm text-stone mt-1">Hidup bersahaja, tenang, dan berorientasi pada substansi bukan kemewahan lahiriah.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex items-baseline gap-6">
+                            <span class="text-xs font-medium text-terracotta w-6">03</span>
+                            <div>
+                                <p class="font-serif text-xl text-ink">Berdikari</p>
+                                <p class="text-sm text-stone mt-1">Kemandirian dalam mengurus diri sendiri, organisasi, serta pengembangan potensi.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex items-baseline gap-6">
+                            <span class="text-xs font-medium text-terracotta w-6">04</span>
+                            <div>
+                                <p class="font-serif text-xl text-ink">Ukhuwah Islamiyah</p>
+                                <p class="text-sm text-stone mt-1">Persaudaraan yang hangat dan melampaui perbedaan asal daerah maupun latar belakang.</p>
+                            </div>
+                        </li>
+                        <li class="py-4 flex items-baseline gap-6">
+                            <span class="text-xs font-medium text-terracotta w-6">05</span>
+                            <div>
+                                <p class="font-serif text-xl text-ink">Kebebasan Bertanggung Jawab</p>
+                                <p class="text-sm text-stone mt-1">Ruang untuk berpikir kritis dan memilih jalan kebaikan dalam koridor adab dan syariat.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab Content: Motto & Visi -->
+            <div id="panel-motto" class="hidden fade-panel grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-6">
+                    <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium mb-4">Visi Lembaga</p>
+                    <p class="font-serif text-2xl sm:text-3xl leading-[1.35] text-ink mb-6">
+                        Menjadi lembaga pendidikan Islam modern yang unggul dalam mencetak kader umat yang tafaqquh fiddin, berakhlak mulia, dan siap berkontribusi bagi peradaban dunia.
+                    </p>
+                    <p class="font-arabic text-2xl text-forest mt-6">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</p>
+                    <p class="text-xs text-stone mt-2 italic">Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.</p>
+                </div>
+                <div class="lg:col-span-6 lg:border-l lg:border-rule lg:pl-12">
+                    <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium mb-6">Empat Motto Pesantren</p>
+                    <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6 divide-y sm:divide-y-0 divide-rule">
+                        <div class="pt-4 sm:pt-0 sm:border-t sm:border-rule">
+                            <p class="font-serif text-xl text-ink mb-1">Berbudi Tinggi</p>
+                            <p class="text-sm text-stone">Adab dan akhlakul karimah sebagai fondasi utama di atas seluruh pencapaian akademik.</p>
+                        </div>
+                        <div class="pt-4 sm:pt-0 sm:border-t sm:border-rule">
+                            <p class="font-serif text-xl text-ink mb-1">Berbadan Sehat</p>
+                            <p class="text-sm text-stone">Disiplin kebugaran jasmani melalui olahraga rutin dan pola hidup asrama yang teratur.</p>
+                        </div>
+                        <div class="pt-4 sm:pt-0 sm:border-t sm:border-rule">
+                            <p class="font-serif text-xl text-ink mb-1">Berpengetahuan Luas</p>
+                            <p class="text-sm text-stone">Keseimbangan antara khazanah kitab kuning, ilmu Al-Qur&rsquo;an, dan sains kontemporer.</p>
+                        </div>
+                        <div class="pt-4 sm:pt-0 sm:border-t sm:border-rule">
+                            <p class="font-serif text-xl text-ink mb-1">Berpikiran Bebas</p>
+                            <p class="text-sm text-stone">Kemandirian intelektual yang tidak fanatik sempit namun tetap berpegang pada prinsip Ahlussunnah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Jenjang Pendidikan (Architectural Horizontal Rows) -->
+    <section id="pendidikan" class="py-20 lg:py-28 border-b border-rule bg-paper">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-stone mb-3">Bagian II &mdash; Struktur Akademik</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-ink tracking-tight">
+                        Jenjang Pendidikan
+                    </h2>
+                </div>
+                <p class="text-sm text-stone max-w-md leading-relaxed">
+                    Setiap program dirancang secara berjenjang dan terintegrasi dengan sistem asrama putra dan putri yang terpisah. Pilih baris untuk melihat ringkasan kurikulum.
+                </p>
+            </div>
+
+            <!-- Architectural Rows -->
+            <div class="border-t border-rule divide-y divide-rule">
+                <!-- Row 01 -->
+                <button onclick="openEduModal(0)" class="w-full text-left group py-8 sm:py-10 grid grid-cols-12 gap-4 sm:gap-8 items-center hover:bg-linen/70 px-3 -mx-3 transition">
+                    <span class="col-span-2 sm:col-span-1 font-sans text-xs font-medium text-terracotta tracking-widest">01</span>
+                    <div class="col-span-10 sm:col-span-5">
+                        <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink group-hover:text-forest transition leading-tight">
+                            TMI (Tarbiyatul Mu&rsquo;allimin wal Mu&rsquo;allimat Al-Islamiyah)
+                        </h3>
+                    </div>
+                    <p class="col-span-12 sm:col-span-4 text-sm text-stone leading-relaxed sm:pr-4 mt-2 sm:mt-0">
+                        Program inti kepesantrenan yang mengintegrasikan ilmu diniyah klasik, bahasa Arab &amp; Inggris aktif, serta kepemimpinan.
+                    </p>
+                    <div class="col-span-12 sm:col-span-2 flex items-center sm:justify-end gap-4 mt-2 sm:mt-0">
+                        <span class="text-xs uppercase tracking-wider text-stone">6 / 4 Tahun</span>
+                        <iconify-icon icon="lucide:arrow-up-right" class="text-xl text-ink group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></iconify-icon>
+                    </div>
+                </button>
+
+                <!-- Row 02 -->
+                <button onclick="openEduModal(1)" class="w-full text-left group py-8 sm:py-10 grid grid-cols-12 gap-4 sm:gap-8 items-center hover:bg-linen/70 px-3 -mx-3 transition">
+                    <span class="col-span-2 sm:col-span-1 font-sans text-xs font-medium text-terracotta tracking-widest">02</span>
+                    <div class="col-span-10 sm:col-span-5">
+                        <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink group-hover:text-forest transition leading-tight">
+                            SMP / MTs Madinatunnajah
+                        </h3>
+                    </div>
+                    <p class="col-span-12 sm:col-span-4 text-sm text-stone leading-relaxed sm:pr-4 mt-2 sm:mt-0">
+                        Pendidikan menengah pertama yang memadukan kurikulum nasional dengan pembiasaan adab, tahsin Al-Qur&rsquo;an, dan literasi.
+                    </p>
+                    <div class="col-span-12 sm:col-span-2 flex items-center sm:justify-end gap-4 mt-2 sm:mt-0">
+                        <span class="text-xs uppercase tracking-wider text-stone">3 Tahun</span>
+                        <iconify-icon icon="lucide:arrow-up-right" class="text-xl text-ink group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></iconify-icon>
+                    </div>
+                </button>
+
+                <!-- Row 03 -->
+                <button onclick="openEduModal(2)" class="w-full text-left group py-8 sm:py-10 grid grid-cols-12 gap-4 sm:gap-8 items-center hover:bg-linen/70 px-3 -mx-3 transition">
+                    <span class="col-span-2 sm:col-span-1 font-sans text-xs font-medium text-terracotta tracking-widest">03</span>
+                    <div class="col-span-10 sm:col-span-5">
+                        <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink group-hover:text-forest transition leading-tight">
+                            SMA / MA Madinatunnajah
+                        </h3>
+                    </div>
+                    <p class="col-span-12 sm:col-span-4 text-sm text-stone leading-relaxed sm:pr-4 mt-2 sm:mt-0">
+                        Pendidikan lanjutan dengan peminatan sains, sosial, dan keagamaan guna persiapan PTN favorit maupun Timur Tengah.
+                    </p>
+                    <div class="col-span-12 sm:col-span-2 flex items-center sm:justify-end gap-4 mt-2 sm:mt-0">
+                        <span class="text-xs uppercase tracking-wider text-stone">3 Tahun</span>
+                        <iconify-icon icon="lucide:arrow-up-right" class="text-xl text-ink group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></iconify-icon>
+                    </div>
+                </button>
+
+                <!-- Row 04 -->
+                <button onclick="openEduModal(3)" class="w-full text-left group py-8 sm:py-10 grid grid-cols-12 gap-4 sm:gap-8 items-center hover:bg-linen/70 px-3 -mx-3 transition">
+                    <span class="col-span-2 sm:col-span-1 font-sans text-xs font-medium text-terracotta tracking-widest">04</span>
+                    <div class="col-span-10 sm:col-span-5">
+                        <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink group-hover:text-forest transition leading-tight">
+                            Program Takhassus Tahfidzul Qur&rsquo;an
+                        </h3>
+                    </div>
+                    <p class="col-span-12 sm:col-span-4 text-sm text-stone leading-relaxed sm:pr-4 mt-2 sm:mt-0">
+                        Pendampingan intensif penghafalan Al-Qur&rsquo;an mutqin dengan setoran harian bersama musyrif dan musyrifah bersanad.
+                    </p>
+                    <div class="col-span-12 sm:col-span-2 flex items-center sm:justify-end gap-4 mt-2 sm:mt-0">
+                        <span class="text-xs uppercase tracking-wider text-stone">Intensif</span>
+                        <iconify-icon icon="lucide:arrow-up-right" class="text-xl text-ink group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></iconify-icon>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Kehidupan Santri (24-Hour Rhythm & Asymmetric Photo Mosaic) -->
+    <section id="kehidupan" class="py-20 lg:py-28 border-b border-rule bg-linen">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Left: Interactive Schedule Switcher -->
+                <div class="lg:col-span-5">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-stone mb-3">Bagian III &mdash; Ritme 24 Jam</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink tracking-tight mb-4">
+                        Kehidupan Santri
+                    </h2>
+                    <p class="text-sm text-stone leading-relaxed mb-8">
+                        Keseharian santri tersusun dalam ritme ibadah, belajar, bahasa, olahraga, dan istirahat yang seimbang untuk membentuk kedisiplinan alami.
+                    </p>
+
+                    <!-- Time Switcher Tabs -->
+                    <div class="flex items-center gap-6 border-b border-rule mb-6" role="tablist">
+                        <button onclick="switchSchedule('pagi')" id="sched-pagi" class="sched-tab pb-2.5 text-sm font-medium text-ink border-b-2 border-forest transition">Pagi</button>
+                        <button onclick="switchSchedule('siang')" id="sched-siang" class="sched-tab pb-2.5 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition">Siang</button>
+                        <button onclick="switchSchedule('malam')" id="sched-malam" class="sched-tab pb-2.5 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition">Malam</button>
+                    </div>
+
+                    <!-- Schedule Lists -->
+                    <div id="sched-panel-pagi" class="fade-panel divide-y divide-rule text-sm">
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">04.00</span>
+                            <span class="text-ink">Qiyamullail, Shalat Subuh berjamaah &amp; dzikir pagi</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">05.15</span>
+                            <span class="text-ink">Halaqah Al-Qur&rsquo;an &amp; penambahan mufrodat harian</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">06.00</span>
+                            <span class="text-ink">Olahraga pagi, mandi, sarapan &amp; persiapan kelas</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">07.00</span>
+                            <span class="text-ink">Kegiatan belajar mengajar formal sesi pagi (KMI &amp; Nasional)</span>
+                        </div>
+                    </div>
+
+                    <div id="sched-panel-siang" class="hidden fade-panel divide-y divide-rule text-sm">
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">12.15</span>
+                            <span class="text-ink">Shalat Dzuhur berjamaah, makan siang &amp; istirahat</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">14.00</span>
+                            <span class="text-ink">Kelas pendalaman bahasa, sains, atau kegiatan laboratorium</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">15.30</span>
+                            <span class="text-ink">Shalat Ashar berjamaah &amp; tadarus Al-Qur&rsquo;an</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">16.15</span>
+                            <span class="text-ink">Ekstrakurikuler, pramuka, panahan, &amp; olahraga sore</span>
+                        </div>
+                    </div>
+
+                    <div id="sched-panel-malam" class="hidden fade-panel divide-y divide-rule text-sm">
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">18.00</span>
+                            <span class="text-ink">Shalat Maghrib berjamaah &amp; kajian kitab kuning bersama ustadz</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">19.30</span>
+                            <span class="text-ink">Shalat Isya berjamaah &amp; makan malam bersama</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">20.15</span>
+                            <span class="text-ink">Muthola&rsquo;ah malam (belajar mandiri) &amp; latihan Muhadhoroh</span>
+                        </div>
+                        <div class="py-3.5 flex gap-5">
+                            <span class="font-mono text-xs text-terracotta w-20 shrink-0 pt-0.5">22.00</span>
+                            <span class="text-ink">Presensi kamar asrama &amp; waktu istirahat malam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Curated Asymmetric Photo Mosaic -->
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-5">
+                    <figure class="col-span-7">
+                        <div class="border border-rule bg-paper p-1.5">
+                            <img src="images/tpq.jpg" alt="Kegiatan pendidikan TPQ Madinatunnajah" class="w-full h-64 sm:h-80 object-cover grayscale-[15%]" onerror="this.src='images/hero.jpg'">
+                        </div>
+                        <figcaption class="text-[11px] text-stone mt-2">Fig. 02 — Ruang literasi dan muthola&rsquo;ah santri.</figcaption>
+                    </figure>
+                    <figure class="col-span-5 mt-8">
+                        <div class="border border-rule bg-paper p-1.5">
+                            <img src="images/tmi.jpg" alt="Kegiatan pendidikan TMI Madinatunnajah" class="w-full h-56 sm:h-72 object-cover grayscale-[15%]" onerror="this.src='images/hero.jpg'">
+                        </div>
+                        <figcaption class="text-[11px] text-stone mt-2">Fig. 03 — Diskusi kelas terpadu.</figcaption>
+                    </figure>
+                    <figure class="col-span-12">
+                        <div class="border border-rule bg-paper p-1.5">
+                            <img src="images/mi.jpg" alt="Kegiatan pendidikan MI Madinatunnajah" class="w-full h-48 sm:h-60 object-cover grayscale-[15%]" onerror="this.src='images/hero.jpg'">
+                        </div>
+                        <figcaption class="text-[11px] text-stone mt-2">Fig. 04 — Penguatan spiritual melalui halaqah dan shalat berjamaah.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Jurnal & Kabar Pesantren (Newspaper/Magazine Index) -->
+    <section id="jurnal" class="py-20 lg:py-28 bg-paper border-b border-rule">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-rule mb-12">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-stone mb-3">Bagian IV &mdash; Arsip Publikasi</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink tracking-tight">
+                        Jurnal &amp; Kabar Pesantren
+                    </h2>
+                </div>
+
+                <!-- Text-based Category Filter -->
+                <div class="flex items-center gap-5 text-sm overflow-x-auto">
+                    <button onclick="filterJournal('semua')" data-cat="semua" class="journal-filter font-medium text-ink underline underline-offset-8 decoration-forest decoration-2 transition">Semua</button>
+                    <button onclick="filterJournal('akademik')" data-cat="akademik" class="journal-filter text-stone hover:text-ink transition">Akademik</button>
+                    <button onclick="filterJournal('kegiatan')" data-cat="kegiatan" class="journal-filter text-stone hover:text-ink transition">Kegiatan</button>
+                    <button onclick="filterJournal('pengumuman')" data-cat="pengumuman" class="journal-filter text-stone hover:text-ink transition">Pengumuman</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Left Featured Lead Story -->
+                <article id="lead-story" data-category="akademik" class="lg:col-span-6 lg:pr-8 lg:border-r lg:border-rule">
+                    <div class="border border-rule p-1.5 bg-linen mb-5">
+                        <img src="https://madinatunnajah.com/wp-content/uploads/2021/03/Pendiri-dan-Piminan-Madinatunnajah-1024x743.jpg" alt="Pendiri dan pimpinan Pondok Pesantren Madinatunnajah" class="w-full h-64 sm:h-80 object-cover grayscale-[10%]" onerror="this.src='images/pendiri.jpg'">
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.15em] text-terracotta mb-3">
+                        <span>Akademik</span>
+                        <span class="text-rule">&bull;</span>
+                        <span class="text-stone">14 Desember 2026</span>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-3">
+                        Menyiapkan Lulusan Bilingual Menghadapi Seleksi Perguruan Tinggi Timur Tengah
+                    </h3>
+                    <p class="text-sm text-stone leading-relaxed mb-5">
+                        Melalui pembinaan intensif nahwu, sharaf, dan muhadatsah di tahun akhir TMI, puluhan santri Madinatunnajah kembali lulus seleksi studi lanjut ke Universitas Al-Azhar, Kairo.
+                    </p>
+                    <a href="#jurnal" class="editorial-link text-sm font-medium text-forest hover:text-terracotta transition">
+                        <span>Baca Tulisan Lengkap</span>
+                        <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                    </a>
+                </article>
+
+                <!-- Right Vertical Index List -->
+                <div class="lg:col-span-6 flex flex-col divide-y divide-rule" id="journal-list">
+                    <article data-category="kegiatan" class="journal-item py-6 first:pt-0">
+                        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.15em] mb-2">
+                            <span class="text-forest font-medium">Kegiatan</span>
+                            <span class="text-rule">&bull;</span>
+                            <span class="text-stone">05 Desember 2026</span>
+                        </div>
+                        <h4 class="font-serif text-xl sm:text-2xl text-ink hover:text-forest transition cursor-pointer leading-snug mb-2">
+                            Haflah &amp; Wisuda Tahfidz Al-Qur&rsquo;an Angkatan ke-29 Berlangsung Khidmat
+                        </h4>
+                        <p class="text-sm text-stone leading-relaxed">Sebanyak 85 santri menuntaskan setoran hafalan 10 hingga 30 juz di hadapan dewan asatidz dan wali santri.</p>
+                    </article>
+
+                    <article data-category="pengumuman" class="journal-item py-6">
+                        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.15em] mb-2">
+                            <span class="text-terracotta font-medium">Pengumuman</span>
+                            <span class="text-rule">&bull;</span>
+                            <span class="text-stone">28 November 2026</span>
+                        </div>
+                        <h4 class="font-serif text-xl sm:text-2xl text-ink hover:text-forest transition cursor-pointer leading-snug mb-2">
+                            Jadwal Penerimaan Santri Baru (PSB) Gelombang Pertama Tahun Ajaran 2027/2028
+                        </h4>
+                        <p class="text-sm text-stone leading-relaxed">Informasi persyaratan administrasi, materi ujian seleksi, dan jadwal kunjungan kampus bagi calon wali santri.</p>
+                    </article>
+
+                    <article data-category="akademik" class="journal-item py-6">
+                        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.15em] mb-2">
+                            <span class="text-forest font-medium">Akademik</span>
+                            <span class="text-rule">&bull;</span>
+                            <span class="text-stone">16 November 2026</span>
+                        </div>
+                        <h4 class="font-serif text-xl sm:text-2xl text-ink hover:text-forest transition cursor-pointer leading-snug mb-2">
+                            Penguatan Literasi Riset dan Karya Tulis Ilmiah bagi Santri Kelas Akhir
+                        </h4>
+                        <p class="text-sm text-stone leading-relaxed">Tradisi penulisan makalah ilmiah berbahasa Arab dan Inggris menjadi syarat kelulusan santri tingkat akhir.</p>
+                    </article>
+
+                    <article data-category="kegiatan" class="journal-item py-6">
+                        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.15em] mb-2">
+                            <span class="text-forest font-medium">Kegiatan</span>
+                            <span class="text-rule">&bull;</span>
+                            <span class="text-stone">02 November 2026</span>
+                        </div>
+                        <h4 class="font-serif text-xl sm:text-2xl text-ink hover:text-forest transition cursor-pointer leading-snug mb-2">
+                            Latihan Kepemimpinan dan Manajemen Organisasi Santri Putra &amp; Putri
+                        </h4>
+                        <p class="text-sm text-stone leading-relaxed">Pembekalan etika kepemimpinan, public speaking, dan tanggung jawab sosial bagi pengurus baru.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Understated PSB Banner -->
+    <section class="bg-forest text-linen py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+            <div class="max-w-2xl">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-linen/70 mb-4">Penerimaan Santri Baru &bull; Tahun Ajaran 2027/2028</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight tracking-tight mb-4">
+                    Bergabung bersama keluarga besar Pondok Pesantren Madinatunnajah.
+                </h2>
+                <p class="text-sm sm:text-base text-linen/80 font-light">
+                    Pendaftaran dibuka untuk jenjang TMI, SMP/MTs, SMA/MA, serta Program Takhassus Tahfidzul Qur&rsquo;an.
+                </p>
+            </div>
+            <div class="shrink-0">
+                <button onclick="openPSBModal()" class="inline-flex items-center gap-3 bg-linen text-ink hover:bg-terracotta hover:text-linen text-xs font-medium uppercase tracking-[0.15em] px-8 py-4.5 py-4 rounded-none transition">
+                    <span>Isi Formulir Pendaftaran</span>
+                    <iconify-icon icon="lucide:arrow-up-right" class="text-base"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Clean Typographic Footer -->
+    <footer id="kontak" class="bg-linen border-t border-rule pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-rule">
+                <div>
+                    <p class="font-serif text-2xl text-ink mb-2">Madinatunnajah</p>
+                    <p class="font-arabic text-lg text-forest mb-4">المعهد الإسلامي مدينة النجاح</p>
+                    <p class="text-xs text-stone leading-relaxed max-w-xs">
+                        Lembaga pendidikan Islam modern yang didirikan pada tahun 1996 di Ciputat, Tangerang Selatan.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-stone font-medium mb-4">Alamat Kampus</h4>
+                    <p class="text-sm text-ink leading-relaxed">
+                        Jl. Sumatra No. 20, Jombang,<br>
+                        Kec. Ciputat, Kota Tangerang Selatan,<br>
+                        Banten 15414
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-stone font-medium mb-4">Kontak Sekretariat</h4>
+                    <ul class="space-y-2 text-sm text-ink">
+                        <li><a href="tel:+62217451234" class="hover:text-terracotta transition">(021) 745-1234</a></li>
+                        <li><a href="mailto:info@madinatunnajah.com" class="hover:text-terracotta transition">info@madinatunnajah.com</a></li>
+                        <li class="pt-2 flex items-center gap-4 text-lg text-stone">
+                            <a href="#" aria-label="Instagram" class="hover:text-ink transition"><iconify-icon icon="lucide:instagram"></iconify-icon></a>
+                            <a href="#" aria-label="YouTube" class="hover:text-ink transition"><iconify-icon icon="lucide:youtube"></iconify-icon></a>
+                            <a href="#" aria-label="Globe" class="hover:text-ink transition"><iconify-icon icon="lucide:globe"></iconify-icon></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-stone font-medium mb-4">Tautan</h4>
+                    <ul class="space-y-2 text-sm text-ink">
+                        <li><a href="#profil" class="hover:text-terracotta transition">Profil &amp; Sejarah</a></li>
+                        <li><a href="#pendidikan" class="hover:text-terracotta transition">Jenjang Pendidikan</a></li>
+                        <li><a href="#kehidupan" class="hover:text-terracotta transition">Kehidupan Santri</a></li>
+                        <li><a href="#jurnal" class="hover:text-terracotta transition">Jurnal &amp; Berita</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone">
+                <p>&copy; 2026 Pondok Pesantren Madinatunnajah. Hak cipta dilindungi.</p>
+                <p>Tangerang Selatan, Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Education Detail Modal / Drawer -->
+    <div id="edu-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+        <div class="bg-paper border border-rule max-w-xl w-full p-8 sm:p-10 relative fade-panel">
+            <button onclick="closeEduModal()" aria-label="Tutup" class="absolute top-6 right-6 text-stone hover:text-ink transition">
+                <iconify-icon icon="lucide:x" class="text-xl"></iconify-icon>
+            </button>
+            <p id="edu-modal-index" class="text-xs uppercase tracking-[0.18em] text-terracotta mb-2"></p>
+            <h3 id="edu-modal-title" class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-4 pr-6"></h3>
+            <p id="edu-modal-desc" class="text-sm text-stone leading-relaxed mb-6"></p>
+            <div class="border-t border-rule pt-5 mb-7">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-stone mb-3">Fokus Kurikulum</p>
+                <ul id="edu-modal-list" class="space-y-2 text-sm text-ink"></ul>
+            </div>
+            <button id="edu-modal-cta" class="bg-forest hover:bg-ink text-linen text-xs uppercase tracking-[0.15em] px-6 py-3.5 transition">
+                Daftar Jenjang Ini
+            </button>
+        </div>
+    </div>
+
+    <!-- PSB Registration Modal -->
+    <div id="psb-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+        <div class="bg-paper border border-rule max-w-lg w-full p-8 sm:p-10 relative fade-panel">
+            <button onclick="closePSBModal()" aria-label="Tutup Formulir" class="absolute top-6 right-6 text-stone hover:text-ink transition">
+                <iconify-icon icon="lucide:x" class="text-xl"></iconify-icon>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta mb-2">PSB 2027/2028</p>
+            <h3 class="font-serif text-3xl text-ink mb-2">Formulir Pendaftaran</h3>
+            <p class="text-sm text-stone mb-7">Silakan lengkapi data awal calon santri. Sekretariat kami akan menghubungi Anda melalui WhatsApp.</p>
+
+            <form id="psb-form" onsubmit="submitPSBForm(event)" class="space-y-5">
+                <div>
+                    <label for="psb-nama" class="block text-xs uppercase tracking-[0.12em] text-stone mb-2">Nama Lengkap Calon Santri *</label>
+                    <input type="text" id="psb-nama" required placeholder="Nama lengkap sesuai akta" class="w-full bg-linen border border-rule px-4 py-3 text-sm text-ink focus:outline-none focus:border-forest rounded-none">
+                </div>
+
+                <div>
+                    <label for="psb-jenjang" class="block text-xs uppercase tracking-[0.12em] text-stone mb-2">Jenjang Pilihan *</label>
+                    <select id="psb-jenjang" required class="w-full bg-linen border border-rule px-4 py-3 text-sm text-ink focus:outline-none focus:border-forest rounded-none">
+                        <option value="">Pilih Jenjang Pendidikan</option>
+                        <option value="TMI (6 / 4 Tahun)">TMI (6 / 4 Tahun)</option>
+                        <option value="SMP / MTs Madinatunnajah">SMP / MTs Madinatunnajah</option>
+                        <option value="SMA / MA Madinatunnajah">SMA / MA Madinatunnajah</option>
+                        <option value="Program Takhassus Tahfidzul Qur'an">Program Takhassus Tahfidzul Qur&rsquo;an</option>
+                    </select>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="psb-wa" class="block text-xs uppercase tracking-[0.12em] text-stone mb-2">Nomor WhatsApp *</label>
+                        <input type="tel" id="psb-wa" required placeholder="0812xxxxxxxx" class="w-full bg-linen border border-rule px-4 py-3 text-sm text-ink focus:outline-none focus:border-forest rounded-none">
+                    </div>
+                    <div>
+                        <label for="psb-asal" class="block text-xs uppercase tracking-[0.12em] text-stone mb-2">Asal Sekolah *</label>
+                        <input type="text" id="psb-asal" required placeholder="Nama SD / SMP asal" class="w-full bg-linen border border-rule px-4 py-3 text-sm text-ink focus:outline-none focus:border-forest rounded-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-forest hover:bg-ink text-linen text-xs font-medium uppercase tracking-[0.15em] py-4 rounded-none transition mt-2">
+                    Kirim Data Pendaftaran
+                </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="psb-success" class="hidden py-6 text-center">
+                <div class="w-12 h-12 mx-auto border border-forest text-forest flex items-center justify-center mb-4">
+                    <iconify-icon icon="lucide:check" class="text-2xl"></iconify-icon>
+                </div>
+                <h4 class="font-serif text-2xl text-ink mb-2">Data Telah Diterima</h4>
+                <p id="psb-success-text" class="text-sm text-stone leading-relaxed mb-6"></p>
+                <button onclick="closePSBModal()" class="border border-ink text-ink hover:bg-ink hover:text-linen text-xs uppercase tracking-[0.15em] px-6 py-3 transition">
+                    Kembali ke Halaman
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript -->
+    <script>
+        // 1. Mobile Menu
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileIcon = document.getElementById('mobile-menu-icon');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileDrawer.classList.contains('hidden');
+            mobileDrawer.classList.toggle('hidden');
+            mobileIcon.setAttribute('icon', isHidden ? 'lucide:x' : 'lucide:menu');
+        }
+        mobileToggle.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileDrawer.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // 2. Institutional Profile Tabs
+        function switchProfileTab(key) {
+            ['sejarah', 'panca', 'motto'].forEach(item => {
+                const panel = document.getElementById(`panel-${item}`);
+                const btn = document.getElementById(`tab-${item}`);
+                const active = item === key;
+                panel.classList.toggle('hidden', !active);
+                btn.setAttribute('aria-selected', active);
+                btn.className = active
+                    ? 'profile-tab whitespace-nowrap pb-2 text-sm font-medium text-ink border-b-2 border-forest transition'
+                    : 'profile-tab whitespace-nowrap pb-2 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition';
+            });
+        }
+
+        // 3. Schedule Switcher
+        function switchSchedule(time) {
+            ['pagi', 'siang', 'malam'].forEach(slot => {
+                const panel = document.getElementById(`sched-panel-${slot}`);
+                const btn = document.getElementById(`sched-${slot}`);
+                const active = slot === time;
+                panel.classList.toggle('hidden', !active);
+                btn.className = active
+                    ? 'sched-tab pb-2.5 text-sm font-medium text-ink border-b-2 border-forest transition'
+                    : 'sched-tab pb-2.5 text-sm font-normal text-stone border-b-2 border-transparent hover:text-ink transition';
+            });
+        }
+
+        // 4. Journal Filter
+        function filterJournal(category) {
+            document.querySelectorAll('.journal-filter').forEach(btn => {
+                const active = btn.getAttribute('data-cat') === category;
+                btn.className = active
+                    ? 'journal-filter font-medium text-ink underline underline-offset-8 decoration-forest decoration-2 transition'
+                    : 'journal-filter text-stone hover:text-ink transition';
+            });
+
+            const lead = document.getElementById('lead-story');
+            const leadCat = lead.getAttribute('data-category');
+            lead.style.opacity = (category === 'semua' || leadCat === category) ? '1' : '0.3';
+
+            document.querySelectorAll('.journal-item').forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                item.classList.toggle('hidden', !(category === 'semua' || itemCat === category));
+            });
+        }
+
+        // 5. Education Detail Modal Data
+        const educationData = [
+            {
+                index: 'Program 01 — 6 / 4 Tahun',
+                title: "TMI (Tarbiyatul Mu'allimin wal Mu'allimat Al-Islamiyah)",
+                desc: 'Program pendidikan guru Islam modern yang mengintegrasikan ilmu keislaman klasik, penguasaan bahasa Arab & Inggris aktif, serta pembentukan karakter kepemimpinan di asrama.',
+                points: ['Kurikulum KMI setara Kemenag & Kemendikbud', 'Komunikasi wajib Bahasa Arab & Inggris harian', 'Praktik mengajar & penulisan karya ilmiah']
+            },
+            {
+                index: 'Program 02 — 3 Tahun',
+                title: 'SMP / MTs Madinatunnajah',
+                desc: 'Jenjang menengah pertama dengan pendampingan adab, penguatan fondasi akademik nasional, serta pembiasaan ibadah dan disiplin asrama.',
+                points: ['Integrasi Kurikulum Nasional & Kepesantrenan', 'Target hafalan Al-Qur’an & tahsin bertahap', 'Ekstrakurikuler kepanduan, olahraga, & seni']
+            },
+            {
+                index: 'Program 03 — 3 Tahun',
+                title: 'SMA / MA Madinatunnajah',
+                desc: 'Pendidikan menengah atas untuk mempersiapkan lulusan melanjutkan ke perguruan tinggi negeri unggulan di Indonesia maupun universitas di Timur Tengah.',
+                points: ['Peminatan Sains, Sosial, dan Keagamaan', 'Bimbingan intensif seleksi PTN & Al-Azhar Kairo', 'Penguatan kepemimpinan organisasi santri']
+            },
+            {
+                index: 'Program 04 — Intensif',
+                title: "Program Takhassus Tahfidzul Qur'an",
+                desc: 'Program khusus penghafalan Al-Qur’an secara intensif dan mutqin dengan bimbingan langsung dari musyrif dan musyrifah bersanad.',
+                points: ['Halaqah harian ba’da Subuh, Ashar, dan Maghrib', 'Target hafalan 15 hingga 30 Juz mutqin', 'Evaluasi berkala & wisuda tahfidz tahunan']
+            }
+        ];
+
+        const eduModal = document.getElementById('edu-modal');
+        function openEduModal(idx) {
+            const data = educationData[idx];
+            document.getElementById('edu-modal-index').textContent = data.index;
+            document.getElementById('edu-modal-title').textContent = data.title;
+            document.getElementById('edu-modal-desc').textContent = data.desc;
+            const list = document.getElementById('edu-modal-list');
+            list.innerHTML = data.points.map(p => `<li class="flex items-start gap-2.5"><span class="text-terracotta mt-0.5">&mdash;</span><span>${p}</span></li>`).join('');
+            document.getElementById('edu-modal-cta').onclick = () => {
+                closeEduModal();
+                openPSBModal(data.title);
+            };
+            eduModal.classList.remove('hidden');
+            eduModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeEduModal() {
+            eduModal.classList.add('hidden');
+            eduModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        eduModal.addEventListener('click', e => { if (e.target === eduModal) closeEduModal(); });
+
+        // 6. PSB Registration Modal
+        const psbModal = document.getElementById('psb-modal');
+        const psbForm = document.getElementById('psb-form');
+        const psbSuccess = document.getElementById('psb-success');
+
+        function openPSBModal(preselect = '') {
+            psbForm.classList.remove('hidden');
+            psbSuccess.classList.add('hidden');
+            if (preselect) {
+                const select = document.getElementById('psb-jenjang');
+                for (let opt of select.options) {
+                    if (opt.value.toLowerCase().includes(preselect.toLowerCase().slice(0, 8))) {
+                        select.value = opt.value;
+                        break;
+                    }
+                }
+            }
+            psbModal.classList.remove('hidden');
+            psbModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePSBModal() {
+            psbModal.classList.add('hidden');
+            psbModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        psbModal.addEventListener('click', e => { if (e.target === psbModal) closePSBModal(); });
+
+        function submitPSBForm(e) {
+            e.preventDefault();
+            const nama = document.getElementById('psb-nama').value.trim();
+            const jenjang = document.getElementById('psb-jenjang').value;
+            psbForm.classList.add('hidden');
+            psbSuccess.classList.remove('hidden');
+            document.getElementById('psb-success-text').textContent = `Terima kasih, data calon santri atas nama ${nama} (${jenjang}) telah kami catat. Tim sekretariat PSB akan segera menghubungi nomor WhatsApp yang didaftarkan.`;
+            psbForm.reset();
+        }
+    </script>
+</body>
+</html>
