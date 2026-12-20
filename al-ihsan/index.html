@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTs Al-Ihsan Pamulang — Madrasah Tsanawiyah Terakreditasi A</title>
+    <meta name="description" content="MTs Al-Ihsan Pamulang, Kota Tangerang Selatan. Madrasah Tsanawiyah swasta terakreditasi A di bawah Yayasan Al-Ihsan. NPSN 20623032.">
+    <link rel="icon" href="images/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F3',
+                        sand: '#F2EDE2',
+                        ink: '#1C2520',
+                        forest: '#1E4635',
+                        terracotta: '#B85D3B',
+                        ochre: '#C9963B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F3;
+            color: #1C2520;
+        }
+        .editorial-rule {
+            border-color: rgba(28, 37, 32, 0.14);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-cream">
+
+    <!-- Top Info Bar -->
+    <div class="bg-forest text-cream/90 text-xs py-2.5 px-4 sm:px-8 border-b border-cream/10">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span>NPSN: <strong>20623032</strong></span>
+                <span class="hidden sm:inline text-cream/40">|</span>
+                <span class="hidden sm:inline">Jl. Bambu Apus Raya, Komp. Depag, Pamulang</span>
+            </div>
+            <div class="flex items-center gap-2 font-medium text-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                <span>PMBM TA 2027/2028 Dibuka — Gelombang 1 Bebas Uang Pangkal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b editorial-rule">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="images/logo.png" alt="Logo MTs Al-Ihsan Pamulang" class="w-10 h-10 object-contain shrink-0">
+                <span class="flex items-baseline gap-2.5">
+                    <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-forest">MTs Al-Ihsan</span>
+                    <span class="text-xs uppercase tracking-widest text-ink/60 font-semibold hidden sm:inline">Pamulang</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/80">
+                <a href="#tentang" class="hover:text-forest transition-colors">Profil & Visi</a>
+                <a href="#kurikulum" class="hover:text-forest transition-colors">Kurikulum</a>
+                <a href="#kegiatan" class="hover:text-forest transition-colors">Ekstrakurikuler</a>
+                <a href="#jadwal" class="hover:text-forest transition-colors">Ritme Harian</a>
+                <a href="#kontak" class="hover:text-forest transition-colors">Lokasi</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openPpdbModal()" class="bg-forest hover:bg-ink text-cream text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-md transition-colors">
+                    Daftar PMBM
+                </button>
+                <button id="menu-toggle" class="md:hidden p-2 text-ink" aria-label="Menu">
+                    <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden md:hidden bg-sand border-b editorial-rule px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="#tentang" class="block py-1.5 text-ink/90">Profil & Visi</a>
+            <a href="#kurikulum" class="block py-1.5 text-ink/90">Kurikulum</a>
+            <a href="#kegiatan" class="block py-1.5 text-ink/90">Ekstrakurikuler</a>
+            <a href="#jadwal" class="block py-1.5 text-ink/90">Ritme Harian</a>
+            <a href="#kontak" class="block py-1.5 text-ink/90">Lokasi & Kontak</a>
+        </div>
+    </header>
+
+    <!-- Editorial Hero -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-8 border-b editorial-rule">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <div class="lg:col-span-8 space-y-6">
+                    <p class="text-xs uppercase tracking-[0.2em] font-bold text-terracotta">
+                        Madrasah Tsanawiyah • Pamulang, Tangerang Selatan
+                    </p>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.12] tracking-tight text-ink">
+                        Unggul dalam prestasi, mandiri, inovatif, dan berakhlakul karimah.
+                    </h1>
+                    <p class="text-base sm:text-lg text-ink/75 max-w-2xl leading-relaxed">
+                        Berdiri sejak 1999 di bawah Yayasan Al-Ihsan, MTs Al-Ihsan Pamulang memadukan pembiasaan ibadah harian, penguatan literasi, dan pembelajaran berbasis teknologi untuk menyiapkan lulusan yang siap melanjutkan ke MA, SMA, dan SMK unggulan.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <button onclick="openPpdbModal()" class="bg-terracotta hover:bg-terracotta/90 text-white font-semibold px-6 py-3.5 rounded-md text-sm transition-colors inline-flex items-center gap-2">
+                            <span>Formulir PMBM 2027/2028</span>
+                            <iconify-icon icon="lucide:arrow-up-right" width="17"></iconify-icon>
+                        </button>
+                        <a href="#tentang" class="text-sm font-semibold text-forest underline underline-offset-4 hover:text-ink transition-colors px-2 py-2">
+                            Baca Visi & Misi Madrasah
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Key Facts Ledger -->
+                <div class="lg:col-span-4 bg-sand border editorial-rule rounded-lg p-6 sm:p-7 space-y-5">
+                    <div class="flex items-center justify-between border-b editorial-rule pb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-ink/60">Ringkasan Madrasah</span>
+                        <span class="text-xs font-semibold text-forest bg-forest/10 px-2.5 py-0.5 rounded">Akreditasi A</span>
+                    </div>
+                    <dl class="space-y-4 text-sm">
+                        <div class="flex justify-between gap-4 border-b editorial-rule pb-3">
+                            <dt class="text-ink/65">NPSN / NSM</dt>
+                            <dd class="font-semibold text-right">20623032<br><span class="font-normal text-ink/60 text-xs">121236740031</span></dd>
+                        </div>
+                        <div class="flex justify-between gap-4 border-b editorial-rule pb-3">
+                            <dt class="text-ink/65">Berdiri</dt>
+                            <dd class="font-semibold text-right">1999 — Yayasan Al-Ihsan</dd>
+                        </div>
+                        <div class="flex justify-between gap-4 border-b editorial-rule pb-3">
+                            <dt class="text-ink/65">Status & KBM</dt>
+                            <dd class="font-semibold text-right">Swasta • Pagi</dd>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <dt class="text-ink/65">Lokasi</dt>
+                            <dd class="font-semibold text-right">Bambu Apus, Pamulang</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Banner slider: CSS scroll-snap, geser/swipe atau tombol panah -->
+            <div class="mt-10 sm:mt-14 relative group" role="region" aria-roledescription="carousel" aria-label="Banner MTs Al-Ihsan Pamulang">
+                <div id="banner-track" tabindex="0" class="flex items-start snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-lg border editorial-rule focus:outline-none focus:ring-2 focus:ring-forest [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    <figure class="snap-start shrink-0 w-full relative aspect-[16/9]">
+                        <img src="images/pramuka.jpg" alt="Apel pagi siswa MTs Al-Ihsan Pamulang berseragam pramuka di lapangan madrasah" class="w-full h-full object-cover">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent text-cream text-xs sm:text-sm px-5 py-4 pt-12">Apel pagi di lapangan madrasah, Komplek Depag Bambu Apus.</figcaption>
+                    </figure>
+                    <figure class="snap-start shrink-0 w-full relative aspect-[16/9]">
+                        <img src="images/pelepasan.jpg" alt="Pelepasan wisudawan dan wisudawati kelas IX MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-full object-cover">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent text-cream text-xs sm:text-sm px-5 py-4 pt-12">Pelepasan kelas IX — lulusan melanjutkan ke MA, SMA, dan SMK unggulan.</figcaption>
+                    </figure>
+                    <figure class="snap-start shrink-0 w-full relative aspect-[16/9]">
+                        <img src="images/penghargaan.jpg" alt="Penyerahan penghargaan juara kepada siswa MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-full object-cover">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent text-cream text-xs sm:text-sm px-5 py-4 pt-12">Prestasi siswa pada kompetisi tingkat kota dan provinsi.</figcaption>
+                    </figure>
+                    <figure class="snap-start shrink-0 w-full relative aspect-[16/9]">
+                        <img src="images/kelas.jpg" alt="Kegiatan belajar mengajar di ruang kelas MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-full object-cover">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent text-cream text-xs sm:text-sm px-5 py-4 pt-12">Pembelajaran berbasis teknologi dengan dukungan LMS di seluruh rombel.</figcaption>
+                    </figure>
+                </div>
+                <button type="button" onclick="slideBanner(-1)" aria-label="Banner sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-cream/90 text-ink shadow hover:bg-cream focus:outline-none focus:ring-2 focus:ring-forest transition">
+                    <iconify-icon icon="lucide:chevron-left" width="20"></iconify-icon>
+                </button>
+                <button type="button" onclick="slideBanner(1)" aria-label="Banner berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 grid place-items-center rounded-full bg-cream/90 text-ink shadow hover:bg-cream focus:outline-none focus:ring-2 focus:ring-forest transition">
+                    <iconify-icon icon="lucide:chevron-right" width="20"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi Section (Structured Editorial Layout) -->
+    <section id="tentang" class="py-16 sm:py-24 px-4 sm:px-8 border-b editorial-rule">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Left Sticky Column -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs uppercase tracking-[0.18em] font-bold text-forest">01 / Visi & Arah</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                        Landasan pembentukan karakter siswa.
+                    </h2>
+                    <img src="images/guru.jpg" alt="Dewan guru MTs Al-Ihsan Pamulang berfoto bersama di lapangan madrasah" loading="lazy" class="w-full h-56 sm:h-64 object-cover rounded-lg border editorial-rule">
+                    <div class="bg-forest text-cream p-7 rounded-lg space-y-4">
+                        <p class="text-xs uppercase tracking-widest text-amber-200/90 font-semibold">Visi Madrasah</p>
+                        <p class="font-serif text-xl sm:text-[1.35rem] leading-relaxed italic">
+                            “Unggul dalam Prestasi, Mandiri, Inovasi, dan Berakhlakul Karimah.”
+                        </p>
+                        <p class="text-xs text-cream/70 tracking-wide">Diringkas madrasah sebagai <strong class="text-amber-200/90">Pres Maniak</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Right Numbered Misi List -->
+                <div class="lg:col-span-7 divide-y editorial-rule border-t border-b editorial-rule">
+                    <div class="py-6 flex gap-5">
+                        <span class="font-serif text-2xl font-semibold text-terracotta">01</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-ink">Prestasi Akademik & Non-Akademik</h3>
+                            <p class="text-sm text-ink/75 mt-1.5 leading-relaxed">
+                                Mewujudkan prestasi melalui pembelajaran yang kreatif dan inovatif, pembinaan KSM, OSMA, dan OSN, serta pembiasaan ibadah dan keteladanan guru.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="py-6 flex gap-5">
+                        <span class="font-serif text-2xl font-semibold text-terracotta">02</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-ink">Kemandirian & Kepemimpinan</h3>
+                            <p class="text-sm text-ink/75 mt-1.5 leading-relaxed">
+                                Membentuk murid yang mandiri, bertanggung jawab, dan disiplin, berjiwa kewirausahaan melalui Market Day serta kepemimpinan dasar lewat OSIS.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="py-6 flex gap-5">
+                        <span class="font-serif text-2xl font-semibold text-terracotta">03</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-ink">Inovasi & Keterampilan Abad 21</h3>
+                            <p class="text-sm text-ink/75 mt-1.5 leading-relaxed">
+                                Pembelajaran berbasis teknologi dan LMS, menumbuhkan kemampuan berpikir kritis, serta mewujudkan madrasah sehat yang berbudaya lingkungan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="py-6 flex gap-5">
+                        <span class="font-serif text-2xl font-semibold text-terracotta">04</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-ink">Akhlakul Karimah & Budaya Islami</h3>
+                            <p class="text-sm text-ink/75 mt-1.5 leading-relaxed">
+                                Menanamkan akhlak mulia melalui pembiasaan ibadah, penguatan karakter, budaya 5S, penguatan literasi, dan komitmen <em>zero bullying</em>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program & Kurikulum -->
+    <section id="kurikulum" class="py-16 sm:py-24 px-4 sm:px-8 bg-sand/60 border-b editorial-rule">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs uppercase tracking-[0.18em] font-bold text-forest">02 / Akademik & Keagamaan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">
+                    Tiga pilar pembelajaran utama.
+                </h2>
+            </div>
+
+            <figure class="mb-10">
+                <img src="images/kelas-sas.jpg" alt="Siswa MTs Al-Ihsan Pamulang mengerjakan Sumatif Akhir Semester di ruang kelas" loading="lazy" class="w-full h-60 sm:h-80 object-cover rounded-lg border editorial-rule">
+                <figcaption class="text-xs text-ink/60 mt-2.5">Pelaksanaan Sumatif Akhir Semester (SAS) ganjil di ruang kelas MTs Al-Ihsan Pamulang.</figcaption>
+            </figure>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="bg-cream border editorial-rule rounded-lg p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded border editorial-rule flex items-center justify-center text-forest mb-5">
+                            <iconify-icon icon="lucide:book-open-check" width="20"></iconify-icon>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink">Baca Qur’an & Tahfidz</h3>
+                        <p class="text-sm text-ink/75 mt-3 leading-relaxed">
+                            Pembiasaan Baca Qur’an (BQ) sebelum jam pelajaran dan program Tahfidz Al-Qur’an yang dibimbing guru pendamping, menguatkan bacaan sekaligus hafalan siswa.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-forest mt-6 pt-4 border-t editorial-rule">
+                        Setoran hafalan terjadwal
+                    </p>
+                </article>
+
+                <article class="bg-cream border editorial-rule rounded-lg p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded border editorial-rule flex items-center justify-center text-terracotta mb-5">
+                            <iconify-icon icon="lucide:bookmark" width="20"></iconify-icon>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink">Literasi & Digital School</h3>
+                        <p class="text-sm text-ink/75 mt-3 leading-relaxed">
+                            Penguatan literasi membaca dipadukan dengan pemanfaatan LMS di seluruh kelas, melatih kemampuan berpikir kritis dan keterampilan abad ke-21.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-terracotta mt-6 pt-4 border-t editorial-rule">
+                        LMS aktif di 100% rombel
+                    </p>
+                </article>
+
+                <article class="bg-cream border editorial-rule rounded-lg p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded border editorial-rule flex items-center justify-center text-ink mb-5">
+                            <iconify-icon icon="lucide:compass" width="20"></iconify-icon>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink">Kurikulum Nasional & Kemenag</h3>
+                        <p class="text-sm text-ink/75 mt-3 leading-relaxed">
+                            Memadukan mata pelajaran umum (Matematika, IPA, IPS, Bahasa) dengan rumpun Pendidikan Agama Islam (Akidah Akhlak, Fiqih, SKI, Bahasa Arab), diperkuat Project Based Learning dan Market Day.
+                        </p>
+                    </div>
+                    <p class="text-xs font-semibold text-ink/70 mt-6 pt-4 border-t editorial-rule">
+                        Target kelulusan 100%
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Daily Rhythm & Ekstrakurikuler -->
+    <section id="kegiatan" class="py-16 sm:py-24 px-4 sm:px-8 border-b editorial-rule">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12">
+            
+            <!-- Ekstrakurikuler (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.18em] font-bold text-forest">03 / Pengembangan Diri</span>
+                    <h2 class="font-serif text-3xl font-semibold text-ink mt-2">Kegiatan Ekstrakurikuler</h2>
+                    <p class="text-sm text-ink/75 mt-2">
+                        Ruang ekspresi di luar jam kelas untuk melatih kemandirian, ketangkasan fisik, dan kecintaan terhadap seni Islami.
+                    </p>
+                </div>
+
+                <!-- Interactive Tabs -->
+                <div class="flex gap-2 border-b editorial-rule pb-3" role="tablist">
+                    <button onclick="filterActivity('semua', this)" class="tab-btn active-tab bg-ink text-cream text-xs font-semibold px-4 py-2 rounded">
+                        Semua Kegiatan
+                    </button>
+                    <button onclick="filterActivity('kepanduan', this)" class="tab-btn bg-sand text-ink/80 hover:text-ink text-xs font-semibold px-4 py-2 rounded">
+                        Kepanduan & Keagamaan
+                    </button>
+                    <button onclick="filterActivity('seni', this)" class="tab-btn bg-sand text-ink/80 hover:text-ink text-xs font-semibold px-4 py-2 rounded">
+                        Seni Islami
+                    </button>
+                </div>
+
+                <div class="space-y-4" id="activity-list">
+                    <div data-group="kepanduan" class="activity-item bg-white border editorial-rule rounded-lg p-5 flex items-start justify-between gap-4">
+                        <img src="images/pramuka.jpg" alt="" loading="lazy" class="w-20 h-20 object-cover rounded border editorial-rule shrink-0">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="font-bold text-base text-ink">Pramuka</h3>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-forest bg-forest/10 px-2 py-0.5 rounded">Wajib</span>
+                            </div>
+                            <p class="text-sm text-ink/70 mt-1.5">Membentuk kemandirian, keterampilan baris-berbaris, kerja sama regu, dan kecintaan terhadap alam melalui latihan rutin dan lomba antarmadrasah.</p>
+                        </div>
+                        <iconify-icon icon="lucide:tent" width="22" class="text-forest shrink-0 mt-1"></iconify-icon>
+                    </div>
+
+                    <div data-group="kepanduan" class="activity-item bg-white border editorial-rule rounded-lg p-5 flex items-start justify-between gap-4">
+                        <img src="images/mengaji.jpg" alt="" loading="lazy" class="w-20 h-20 object-cover rounded border editorial-rule shrink-0">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="font-bold text-base text-ink">Tahfidz Al-Qur’an</h3>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">Pilihan</span>
+                            </div>
+                            <p class="text-sm text-ink/70 mt-1.5">Pembinaan hafalan juz ‘Amma dan surat pilihan dengan setoran berkala serta muraja’ah bersama di musholla madrasah.</p>
+                        </div>
+                        <iconify-icon icon="lucide:book-marked" width="22" class="text-terracotta shrink-0 mt-1"></iconify-icon>
+                    </div>
+
+                    <div data-group="seni" class="activity-item bg-white border editorial-rule rounded-lg p-5 flex items-start justify-between gap-4">
+                        <img src="images/penghargaan.jpg" alt="" loading="lazy" class="w-20 h-20 object-cover rounded border editorial-rule shrink-0">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="font-bold text-base text-ink">Hadrah & Seni Shalawat</h3>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-ochre bg-ochre/15 px-2 py-0.5 rounded">Pilihan</span>
+                            </div>
+                            <p class="text-sm text-ink/70 mt-1.5">Melatih kekompakan vokal dan tabuhan rebana dalam membawakan syair shalawat, tampil pada perayaan madrasah dan kompetisi tingkat kota.</p>
+                        </div>
+                        <iconify-icon icon="lucide:music" width="22" class="text-ochre shrink-0 mt-1"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ritme Harian Siswa (5 cols) -->
+            <div id="jadwal" class="lg:col-span-5 bg-sand border editorial-rule rounded-lg p-6 sm:p-8 h-fit">
+                <span class="text-xs uppercase tracking-[0.18em] font-bold text-terracotta">Ritme Harian</span>
+                <h3 class="font-serif text-2xl font-semibold text-ink mt-1.5 mb-5">Pembiasaan di Madrasah</h3>
+                <ol class="relative border-l border-ink/20 ml-2 space-y-5 text-sm">
+                    <li class="pl-5 relative">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest absolute -left-[5.5px] top-1.5"></span>
+                        <p class="font-bold text-ink">06.45 — Penyambutan 5S</p>
+                        <p class="text-ink/70 text-xs mt-0.5">Guru menyambut kedatangan murid dengan budaya Senyum, Salam, Sapa, Sopan, dan Santun.</p>
+                    </li>
+                    <li class="pl-5 relative">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest absolute -left-[5.5px] top-1.5"></span>
+                        <p class="font-bold text-ink">07.00 — Dhuha & Baca Qur’an</p>
+                        <p class="text-ink/70 text-xs mt-0.5">Shalat Dhuha berjamaah dilanjutkan pembiasaan Baca Qur’an (BQ) di kelas masing-masing.</p>
+                    </li>
+                    <li class="pl-5 relative">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest absolute -left-[5.5px] top-1.5"></span>
+                        <p class="font-bold text-ink">07.30 — Pelajaran Inti & LMS</p>
+                        <p class="text-ink/70 text-xs mt-0.5">Pembelajaran kurikulum nasional dan rumpun PAI, didukung materi serta penilaian melalui LMS madrasah.</p>
+                    </li>
+                    <li class="pl-5 relative">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest absolute -left-[5.5px] top-1.5"></span>
+                        <p class="font-bold text-ink">12.00 — Shalat Dzuhur Berjamaah</p>
+                        <p class="text-ink/70 text-xs mt-0.5">Pembiasaan budaya antre wudhu dan shalat berjamaah di musholla, dilanjutkan ekstrakurikuler sore.</p>
+                    </li>
+                </ol>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-16 sm:py-20 px-4 sm:px-8 bg-sand/60 border-b editorial-rule">
+        <div class="max-w-6xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.18em] font-bold text-forest">04 / Dokumentasi</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2 mb-8">Suasana madrasah.</h2>
+            <div class="grid sm:grid-cols-3 gap-5">
+                <img src="images/upacara.jpg" alt="Apel pagi siswa MTs Al-Ihsan Pamulang di halaman madrasah" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+                <img src="images/mengaji.jpg" alt="Siswa MTs Al-Ihsan Pamulang membaca Al-Qur’an bersama di musholla" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+                <img src="images/penghargaan.jpg" alt="Penyerahan penghargaan juara MTs Tangsel Competition kepada siswa MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+                <img src="images/kelas.jpg" alt="Suasana kegiatan belajar mengajar di ruang kelas MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+                <img src="images/pkkm.jpg" alt="Penilaian Kinerja Kepala Madrasah bersama dewan guru MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+                <img src="images/pelepasan.jpg" alt="Pelepasan wisudawan dan wisudawati kelas IX MTs Al-Ihsan Pamulang" loading="lazy" class="w-full h-56 object-cover rounded-lg border editorial-rule">
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Footer -->
+    <footer id="kontak" class="relative bg-ink text-cream pt-16 pb-10 px-4 sm:px-8 overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ochre to-transparent"></div>
+        <div aria-hidden="true" class="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-forest/25 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto grid md:grid-cols-12 gap-x-10 gap-y-12 pb-12 border-b border-cream/15">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="images/logo.png" alt="" class="w-11 h-11 object-contain shrink-0">
+                    <h2 class="font-serif text-2xl font-semibold text-white">MTs Al-Ihsan <span class="text-ochre">Pamulang</span></h2>
+                </div>
+                <p class="text-sm text-cream/70 leading-relaxed max-w-sm">
+                    Madrasah Tsanawiyah swasta di bawah naungan Yayasan Al-Ihsan, Bambu Apus, Pamulang, Kota Tangerang Selatan. Berdiri sejak 1999.
+                </p>
+                <p class="inline-flex items-center gap-2 text-xs font-medium text-amber-200/90 bg-cream/5 border border-cream/10 rounded-full px-3 py-1.5">
+                    <iconify-icon icon="lucide:badge-check" width="14"></iconify-icon>
+                    NPSN 20623032 • Akreditasi A
+                </p>
+                <div class="flex items-center gap-2.5 pt-1">
+                    <a href="https://mtsalihsantangsel.sch.id" target="_blank" rel="noopener" aria-label="Situs resmi MTs Al-Ihsan Pamulang" class="w-9 h-9 grid place-items-center rounded-full border border-cream/15 text-cream/70 hover:text-ink hover:bg-cream hover:border-cream transition-colors">
+                        <iconify-icon icon="lucide:globe" width="16"></iconify-icon>
+                    </a>
+                    <a href="mailto:mtsalihsan03.tangsel@gmail.com" aria-label="Email MTs Al-Ihsan Pamulang" class="w-9 h-9 grid place-items-center rounded-full border border-cream/15 text-cream/70 hover:text-ink hover:bg-cream hover:border-cream transition-colors">
+                        <iconify-icon icon="lucide:mail" width="16"></iconify-icon>
+                    </a>
+                    <a href="https://ppdb.mtsalihsantangsel.sch.id/" target="_blank" rel="noopener" aria-label="Portal PMBM MTs Al-Ihsan Pamulang" class="w-9 h-9 grid place-items-center rounded-full border border-cream/15 text-cream/70 hover:text-ink hover:bg-cream hover:border-cream transition-colors">
+                        <iconify-icon icon="lucide:clipboard-list" width="16"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-4 text-sm">
+                <h3 class="text-xs uppercase tracking-widest text-cream/50 font-bold">Alamat Madrasah</h3>
+                <p class="flex gap-3 text-cream/85 leading-relaxed">
+                    <iconify-icon icon="lucide:map-pin" width="16" class="text-ochre shrink-0 mt-0.5"></iconify-icon>
+                    <span>Jl. Bambu Apus Raya, Komp. Depag,<br>Kel. Bambu Apus, Kec. Pamulang,<br>Kota Tangerang Selatan, Banten 15415</span>
+                </p>
+                <p class="flex gap-3">
+                    <iconify-icon icon="lucide:phone" width="16" class="text-ochre shrink-0 mt-0.5"></iconify-icon>
+                    <a href="tel:+62217428430" class="text-cream/85 hover:text-white underline-offset-4 hover:underline">(021) 7428430</a>
+                </p>
+                <a href="https://maps.google.com/?q=MTs+Al-Ihsan+Pamulang" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ochre hover:text-amber-200 transition-colors">
+                    Lihat di Google Maps
+                    <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+                </a>
+            </div>
+
+            <div class="md:col-span-3 space-y-3 text-sm">
+                <h3 class="text-xs uppercase tracking-widest text-cream/50 font-bold">Pendaftaran Siswa</h3>
+                <p class="text-cream/75 text-xs leading-relaxed">
+                    Layanan informasi PMBM Tahun Ajaran 2027/2028 buka Senin – Jumat pukul 08.00 – 14.00 WIB.
+                </p>
+                <button onclick="openPpdbModal()" class="w-full bg-cream text-ink hover:bg-amber-100 font-semibold py-2.5 px-4 rounded text-xs transition-colors inline-flex items-center justify-center gap-2">
+                    Buka Formulir Pendaftaran
+                    <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/50">
+            <p>&copy; <span id="current-year"></span> MTs Al-Ihsan Pamulang.</p>
+            <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                <a href="#tentang" class="hover:text-cream transition-colors">Profil &amp; Visi</a>
+                <a href="#kurikulum" class="hover:text-cream transition-colors">Kurikulum</a>
+                <a href="#kegiatan" class="hover:text-cream transition-colors">Ekstrakurikuler</a>
+                <a href="#galeri" class="hover:text-cream transition-colors">Dokumentasi</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Modal Formulir PMBM -->
+    <div id="ppdb-modal" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-cream border editorial-rule rounded-lg max-w-md w-full p-6 sm:p-8 shadow-xl relative">
+            <button onclick="closePpdbModal()" class="absolute top-5 right-5 text-ink/50 hover:text-ink" aria-label="Tutup">
+                <iconify-icon icon="lucide:x" width="22"></iconify-icon>
+            </button>
+            <span class="text-xs uppercase tracking-widest font-bold text-terracotta">PMBM TA 2027/2028</span>
+            <h3 class="font-serif text-2xl font-semibold text-ink mt-1">Pendaftaran Calon Siswa</h3>
+            <p class="text-xs text-ink/70 mt-1 mb-5">Isi data singkat di bawah untuk terhubung dengan panitia pendaftaran melalui WhatsApp.</p>
+
+            <form id="ppdb-form" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold text-ink mb-1">Nama Lengkap Calon Siswa</label>
+                    <input type="text" id="input-nama" required placeholder="Nama lengkap anak" class="w-full bg-white border editorial-rule rounded px-3.5 py-2.5 focus:outline-none focus:border-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-ink mb-1">Asal SD / MI</label>
+                    <input type="text" id="input-asal" required placeholder="Nama SD / MI asal" class="w-full bg-white border editorial-rule rounded px-3.5 py-2.5 focus:outline-none focus:border-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-ink mb-1">Nama Orang Tua / Wali</label>
+                    <input type="text" id="input-ortu" required placeholder="Nama Ayah atau Ibu" class="w-full bg-white border editorial-rule rounded px-3.5 py-2.5 focus:outline-none focus:border-forest">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-ink mb-1">Nomor WhatsApp</label>
+                    <input type="tel" id="input-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-white border editorial-rule rounded px-3.5 py-2.5 focus:outline-none focus:border-forest">
+                </div>
+                <button type="submit" class="w-full bg-forest hover:bg-ink text-cream font-semibold py-3 rounded transition-colors flex items-center justify-center gap-2">
+                    <span>Kirim ke Panitia PMBM</span>
+                    <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Banner slider — scroll-snap native, JS hanya untuk tombol panah + autoplay
+        const bannerTrack = document.getElementById('banner-track');
+        function slideBanner(dir) {
+            const w = bannerTrack.clientWidth;
+            const max = bannerTrack.scrollWidth - w;
+            let next = bannerTrack.scrollLeft + dir * w;
+            if (next > max - 1) next = 0;
+            if (next < 0) next = max;
+            bannerTrack.scrollTo({ left: next, behavior: 'smooth' });
+        }
+        // ponytail: autoplay berhenti permanen saat pengguna berinteraksi. Cukup untuk 4 slide; pakai library bila butuh dot indicator/loop tak terbatas.
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const timer = setInterval(() => slideBanner(1), 6000);
+            ['pointerdown', 'keydown', 'wheel'].forEach(e => bannerTrack.addEventListener(e, () => clearInterval(timer), { once: true, passive: true }));
+        }
+
+        // Mobile Navigation
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        menuToggle.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+        });
+
+        // Ekstrakurikuler Filter
+        function filterActivity(group, clickedBtn) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-ink', 'text-cream');
+                btn.classList.add('bg-sand', 'text-ink/80');
+            });
+            clickedBtn.classList.remove('bg-sand', 'text-ink/80');
+            clickedBtn.classList.add('bg-ink', 'text-cream');
+
+            document.querySelectorAll('.activity-item').forEach(item => {
+                if (group === 'semua' || item.dataset.group === group) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal Controls
+        const ppdbModal = document.getElementById('ppdb-modal');
+        function openPpdbModal() {
+            ppdbModal.classList.remove('hidden');
+        }
+        function closePpdbModal() {
+            ppdbModal.classList.add('hidden');
+        }
+
+        // WhatsApp Form Submission
+        document.getElementById('ppdb-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value;
+            const asal = document.getElementById('input-asal').value;
+            const ortu = document.getElementById('input-ortu').value;
+            const wa = document.getElementById('input-wa').value;
+
+            const text = `Assalamu'alaikum Panitia PMBM MTs Al-Ihsan Pamulang.%0A%0ASaya ingin mendaftarkan putra/putri kami untuk TA 2027/2028:%0A- Nama Anak: ${nama}%0A- Asal SD/MI: ${asal}%0A- Nama Wali: ${ortu}%0A- No. WhatsApp: ${wa}%0A%0AMohon informasi tahapan pendaftaran selanjutnya. Terima kasih.`;
+
+            // ponytail: nomor WA panitia masih placeholder — situs resmi hanya memuat telepon (021) 7428430. Ganti saat nomor WA resmi tersedia.
+            window.open(`https://wa.me/6281200000000?text=${text}`, '_blank');
+            closePpdbModal();
+        });
+    </script>
+</body>
+</html>
